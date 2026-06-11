@@ -1,0 +1,7 @@
+{
+  "name": "kafka-app",
+  "packageManager": "yarn@4.12.0",
+  "dependencies": {
+    "kafkajs": "^2.2.4"
+  }
+}

@@ -1,0 +1,24 @@
+const {kafka} = require("./Client.js");
+const group = process.argv[2];
+
+async function start(){
+    const consumer = kafka.consumer({groupId: group});
+    await consumer.connect();
+
+    await consumer.subscribe({
+        topics:["rider-update"],
+        fromBeginning:true
+    });
+
+    await consumer.run({
+    eachMessage: async ({ topic, partition, message, heartbeat, pause }) => {
+        console.log(`  ${group} : [${topic}]  : PART:${partition}`,message.value.toString());
+    }
+})
+
+
+//await consumer.disconnect();
+
+}
+
+start();
